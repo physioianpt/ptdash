@@ -266,7 +266,7 @@ const r1=v=>Math.round(v*10)/10;
 const SDK={L:'좌',R:'우'};
 
 /* ---------- 선택지 ---------- */
-const REG=[['neck','목'],['head','머리'],['jaw','턱'],['shoulder','어깨'],['thor','등(흉추)'],['elbow','팔꿈치'],['wrist','손목·손'],['lbp','허리'],['pelvis','골반·엉덩이'],['hip','고관절·사타구니'],['knee','무릎'],['ankle','발목·발']];
+const REG=[['neck','목'],['head','머리'],['jaw','턱'],['shoulder','어깨'],['thor','등(흉추)'],['elbow','팔꿈치'],['wrist','손목·손'],['finger','손가락'],['lbp','허리'],['pelvis','골반·엉덩이'],['hip','고관절·사타구니'],['knee','무릎'],['ankle','발목·발'],['toe','발가락']];
 const SIDE=[['L','왼쪽'],['R','오른쪽'],['B','양쪽'],['C','가운데']];
 const MECH=opt(['서서히','특별한 계기 없음','외상·사고','운동 중','수술 후']);
 const COURSE=opt(['좋아지는 중','그대로','나빠지는 중','오락가락']);
@@ -280,12 +280,14 @@ const SLP=opt(['바로 누워','옆으로','엎드려','자주 바꿈']);
 const EXF=opt(['안 함','주 1~2회','주 3회 이상']);
 const NUM=[['f12','엄지·검지'],['f3','가운뎃손가락'],['f45','넷째·새끼손가락'],['mfa','팔 안쪽(아래팔 안쪽)'],['latarm','어깨~팔 바깥쪽'],['bhand','양손 모두'],['bthigh','엉덩이~허벅지 뒤'],['antthigh','허벅지 앞·안쪽'],['belowknee','무릎 아래까지 뻗침'],['dorsum','발등·엄지발가락'],['latfoot','발 바깥쪽·발바닥'],['bfeet','양발 모두']];
 const SYMG=[
- {g:'목·팔',r:['neck','head','shoulder','elbow','wrist','thor','jaw'],o:[['neckmove','목 움직일 때 팔로 뻗침'],['cgh','목에서 시작되는 두통'],['clumsy','손이 둔해짐(단추·젓가락이 서툶)'],['gait','걸음이 불안정·휘청임'],['armup','팔을 들고 있으면 손 저림 악화'],['nightHand','밤에 손이 저려 깨고 털면 나아짐']]},
+ {g:'목·팔',r:['neck','head','shoulder','elbow','wrist','finger','thor','jaw'],o:[['neckmove','목 움직일 때 팔로 뻗침'],['cgh','목에서 시작되는 두통'],['clumsy','손이 둔해짐(단추·젓가락이 서툶)'],['gait','걸음이 불안정·휘청임'],['armup','팔을 들고 있으면 손 저림 악화'],['nightHand','밤에 손이 저려 깨고 털면 나아짐']]},
  {g:'어깨',r:['shoulder'],o:[['overhead','팔을 머리 위로 올릴 때 통증'],['sidelying','아픈 쪽으로 눕기 힘듦'],['stiffall','어깨가 모든 방향으로 굳음'],['weakarm','팔 들어 올리는 힘이 약함'],['unstable','어깨가 빠질 것 같은 느낌']]},
- {g:'팔꿈치·손목',r:['elbow','wrist'],o:[['grip','물건 쥘 때 팔꿈치 바깥 통증'],['medelb','손목 굽힐 때 팔꿈치 안쪽 통증'],['thumbuse','엄지 쓸 때 손목 엄지쪽 통증']]},
+ {g:'팔꿈치·손목',r:['elbow','wrist','finger'],o:[['grip','물건 쥘 때 팔꿈치 바깥 통증'],['medelb','손목 굽힐 때 팔꿈치 안쪽 통증'],['thumbuse','엄지 쓸 때 손목 엄지쪽 통증']]},
+ {g:'손가락',r:['finger','wrist'],o:[['trigger','손가락이 걸렸다가 튕기듯 펴짐(아침에 심함)'],['thumbbase','엄지 뿌리 통증(병뚜껑·열쇠 돌릴 때)'],['nodes','손가락 마디가 단단하게 굵어짐'],['symsyn','양손 여러 마디가 말랑하게 붓고 아침 뻣뻣함이 1시간 넘음'],['jam','손가락을 삐거나 공에 맞아 다침'],['mallet','끝마디가 스스로 펴지지 않음'],['thumbuc','엄지가 옆이나 뒤로 꺾여 다침'],['dupuy','손바닥에 단단한 혹·끈이 생겨 손가락이 덜 펴짐']]},
  {g:'허리·골반·고관절',r:['lbp','pelvis','hip','thor'],o:[['cough','기침·재채기 때 다리로 뻗침'],['sitting','오래 앉으면 악화'],['flexrelief','앉거나 숙이면 편함'],['claud','걷다 보면 다리가 저려 쉬어야 함'],['amstiff','아침 뻣뻣함 30분 이상'],['exbetter','움직이면 오히려 나아짐'],['buttock','한쪽 엉덩이(골반 뒤) 통증'],['groin','사타구니 통증'],['deepflex','깊이 앉기·양반다리 때 통증'],['lathip','옆으로 누우면 골반 바깥 통증']]},
  {g:'무릎',r:['knee'],o:[['locking','무릎 걸림·잠김'],['givingway','무릎이 빠지는 느낌'],['pivot','방향 전환·점프 중 다침'],['pop','다칠 때 뚝 소리'],['stairs','계단·쪼그려 앉기 때 무릎 앞 통증'],['swelling','관절이 부음'],['crepitus','무릎 소리·마찰음']]},
  {g:'발목·발',r:['ankle'],o:[['inversion','발목을 안쪽으로 접질림'],['cantwalk','다친 직후 4걸음을 못 걸음'],['pop','다칠 때 뚝 소리'],['firststep','아침 첫발 디딜 때 발뒤꿈치 통증'],['achilles','아킬레스건 통증']]},
+ {g:'발가락',r:['toe','ankle'],o:[['bunion','엄지발가락이 바깥으로 휘고 안쪽이 튀어나옴'],['hrigid','엄지발가락 뿌리가 뻣뻣하고 젖힐 때 아픔'],['gout','엄지발가락 뿌리가 갑자기 빨갛게 붓고 뜨거움'],['morton','셋째·넷째 발가락 사이 저림·화끈거림(좁은 신발에서 심함)'],['forefoot','발가락 뿌리 아래(앞발바닥) 통증, 돌 밟는 느낌'],['hammer','발가락이 굽어 신발에 닿음'],['toeinj','발가락을 차이거나 꺾여 다침']]},
  {g:'전신·심리',r:[],o:[['widespread','여러 군데가 아프고 피로·수면 문제'],['fear','움직이면 더 다칠까 걱정됨'],['worse','시간이 갈수록 계속 나빠짐']]}
 ];
 const SYMALL=[];SYMG.forEach(g=>g.o.forEach(o=>{if(!SYMALL.find(x=>x[0]===o[0]))SYMALL.push(o)}));
@@ -300,8 +302,8 @@ const STR=['','5','4','3','2','1','0'],REF=['','정상','감소','소실','항�
 const RSO=['','강하고 통증 없음','강하고 통증','약하고 통증 없음','약하고 통증'];
 const EFO=['','연부조직 접촉','관절낭(단단함)','뼈 막힘','근방어','탄력적 막힘','텅 빈 느낌'];
 const abn=v=>['감소','소실','항진','4','3','2','1','0'].includes(v);
-const ROMP={neck:['경추',[['굴곡',45,0],['신전',45,0],['측굴',45,1],['회전',60,1]]],shoulder:['어깨',[['굴곡',180,1],['신전',60,1],['외전',180,1],['외회전',90,1],['내회전',70,1]]],elbow:['팔꿈치',[['굴곡',150,1],['회내',80,1],['회외',80,1]]],wrist:['손목',[['굴곡',80,1],['신전',70,1],['요측 편위',20,1],['척측 편위',30,1]]],lbp:['요추',[['굴곡',80,0],['신전',25,0],['측굴',35,1],['회전',45,1]]],hip:['고관절',[['굴곡',120,1],['신전',30,1],['외전',45,1],['내전',30,1],['외회전',45,1],['내회전',45,1]]],knee:['무릎',[['굴곡',135,1],['신전',0,1]]],ankle:['발목',[['배측굴곡',20,1],['저측굴곡',50,1],['내번',35,1],['외번',15,1]]]};
-const REG2ROM={neck:'neck',shoulder:'shoulder',elbow:'elbow',wrist:'wrist',lbp:'lbp',pelvis:'hip',hip:'hip',knee:'knee',ankle:'ankle'};
+const ROMP={neck:['경추',[['굴곡',45,0],['신전',45,0],['측굴',45,1],['회전',60,1]]],shoulder:['어깨',[['굴곡',180,1],['신전',60,1],['외전',180,1],['외회전',90,1],['내회전',70,1]]],elbow:['팔꿈치',[['굴곡',150,1],['회내',80,1],['회외',80,1]]],wrist:['손목',[['굴곡',80,1],['신전',70,1],['요측 편위',20,1],['척측 편위',30,1]]],finger:['손가락',[['손가락 뿌리 관절 굴곡',90,1],['가운데 마디 굴곡',100,1],['끝마디 굴곡',90,1],['엄지 뿌리 관절 굴곡',50,1]]],lbp:['요추',[['굴곡',80,0],['신전',25,0],['측굴',35,1],['회전',45,1]]],hip:['고관절',[['굴곡',120,1],['신전',30,1],['외전',45,1],['내전',30,1],['외회전',45,1],['내회전',45,1]]],knee:['무릎',[['굴곡',135,1],['신전',0,1]]],ankle:['발목',[['배측굴곡',20,1],['저측굴곡',50,1],['내번',35,1],['외번',15,1]]],toe:['엄지발가락',[['신전(젖히기)',70,1],['굴곡',45,1]]]};
+const REG2ROM={neck:'neck',shoulder:'shoulder',elbow:'elbow',wrist:'wrist',finger:'finger',toe:'toe',lbp:'lbp',pelvis:'hip',hip:'hip',knee:'knee',ankle:'ankle'};
 const SPI=['가장 심할 때','통증이 있는 쪽으로 누울 때','높은 선반의 물건에 팔을 뻗을 때','목 뒤를 잡을 때','통증이 있는 팔로 밀 때'];
 const SPD=['머리를 감을 때','등을 닦을 때','내의나 겉옷을 입을 때','앞에 단추가 있는 셔츠를 입을 때','바지를 입을 때','높은 선반 위에 물건을 놓을 때','4.5킬로그램 물체를 들어 나를 때','바지 뒷주머니에서 무언가를 꺼낼 때'];
 /* [저장용 키, 이름, 만점, 단위, 낮을수록 좋음, 의미 있는 변화, 설명] */
@@ -309,8 +311,8 @@ const TOOLS=[['SPADI','어깨 통증·장애 지수',100,'%',1,13,'13점 (양식
 const TOOLN=id=>(TOOLS.find(t=>t[0]===id)||[id,id])[1];
 
 /* ---------- 특수검사 [키, 그룹, 이름, 방법, 양성 의미, 성격] ---------- */
-const TG=[['neck','목'],['tos','흉곽출구'],['shoulder','어깨'],['elbow','팔꿈치'],['wrist','손목·손'],['lbp','허리'],['sij','천장관절'],['hip','고관절'],['knee','무릎'],['ankle','발목·발']];
-const RG2TG={neck:['neck','tos'],head:['neck'],jaw:[],shoulder:['shoulder','neck'],thor:['neck','lbp'],elbow:['elbow','wrist'],wrist:['wrist','elbow'],lbp:['lbp','sij'],pelvis:['sij','hip','lbp'],hip:['hip','lbp'],knee:['knee','hip'],ankle:['ankle']};
+const TG=[['neck','목'],['tos','흉곽출구'],['shoulder','어깨'],['elbow','팔꿈치'],['wrist','손목·손'],['finger','손가락'],['lbp','허리'],['sij','천장관절'],['hip','고관절'],['knee','무릎'],['ankle','발목·발'],['toe','발가락']];
+const RG2TG={neck:['neck','tos'],head:['neck'],jaw:[],shoulder:['shoulder','neck'],thor:['neck','lbp'],elbow:['elbow','wrist'],wrist:['wrist','finger','elbow'],finger:['finger','wrist'],toe:['toe','ankle'],lbp:['lbp','sij'],pelvis:['sij','hip','lbp'],hip:['hip','lbp'],knee:['knee','hip'],ankle:['ankle','toe']};
 const TAG={out:'배제에 유용',in:'확진에 유용',both:'배제·확진 모두 유용'};
 const TESTS=[
 ['spurling','neck','스펄링 검사','목을 아픈 쪽으로 기울이고 살짝 젖힌 뒤 머리 위에서 아래로 누름','같은 쪽 팔로 뻗치는 통증 재현 → 경추 신경근병증','in'],
@@ -353,6 +355,12 @@ const TESTS=[
 ['froment','wrist','프로멘트 징후','엄지와 검지 옆면으로 종이를 잡고 당김','엄지 끝마디가 굽혀짐 → 척골신경(엄지모음근) 약화',''],
 ['wartenberg','wrist','바르텐베르크 징후','손가락을 편 채 모으게 함','새끼손가락이 벌어진 채 남음 → 척골신경',''],
 ['finkelstein','wrist','핀켈스타인 검사','엄지를 주먹 안에 넣고 손목을 새끼손가락 쪽으로 꺾음','손목 엄지쪽 뼈 돌기 통증 → 드꿰르뱅 건초염',''],
+['trigpalp','finger','손가락 뿌리 손바닥 쪽 촉진','손바닥 쪽 손가락 뿌리(중수지관절 앞)를 누르며 손가락을 굽혔다 펴게 함','압통·결절, 걸리거나 튕김 → 방아쇠 손가락(굴곡건 건초염)',''],
+['grind','finger','엄지 기저관절 갈기 검사','엄지 중수골을 잡고 손목 쪽으로 누르며 돌림','엄지 뿌리 통증·마찰음 → 엄지 기저관절 골관절염',''],
+['mcpsq','finger','손가락 뿌리 관절 옆 압박 검사','둘째~다섯째 손가락 뿌리 관절을 옆에서 한꺼번에 쥠','통증 → 손가락 뿌리 관절 염증(류마티스 관절염 등) 의심',''],
+['ucl','finger','엄지 척측 측부인대 검사','엄지 뿌리 관절을 편 자세와 30° 굽힌 자세에서 엄지를 검지 반대쪽으로 벌림','반대쪽보다 많이 벌어지거나 끝느낌이 없음 → 엄지 척측 측부인대 손상',''],
+['malletT','finger','끝마디 능동 신전','가운데 마디를 잡고 끝마디를 스스로 펴게 함','끝마디가 처진 채 펴지지 않음 → 망치 손가락(신전건 손상), 부목 고정이 필요해 진료 권유',''],
+['bunnell','finger','번넬-리틀러 검사','손가락 뿌리 관절을 편 채로, 또 굽힌 채로 가운데 마디를 굽혀 비교','뿌리를 폈을 때만 덜 굽혀짐 → 손 속근육 단축, 두 자세 모두 덜 굽혀짐 → 관절낭 단축',''],
 ['slr','lbp','하지 직거상 검사','무릎을 편 채 다리를 들어 올림 (30~70°)','무릎 아래 방사통 재현 → 요추 신경근병증','out'],
 ['cslr','lbp','교차 하지 직거상 검사','안 아픈 쪽 다리를 들어 올림','아픈 쪽 다리 통증 재현 → 디스크 탈출','in'],
 ['slump','lbp','슬럼프 검사','앉아서 등과 목을 숙임 → 무릎 펴기 → 발목 위로 젖히기, 이어서 목을 들어 변화 확인','증상 재현 + 목을 들면 줄어듦 → 신경이 당김에 예민함','out'],
@@ -390,7 +398,11 @@ const TESTS=[
 ['arcsign','ankle','아크 징후','아킬레스건 부기를 잡고 발목을 움직임','부기가 힘줄과 함께 움직임 → 아킬레스건병증',''],
 ['windlass','ankle','엄지발가락 젖히기 검사','서서 엄지발가락을 위로 젖힘','발뒤꿈치 안쪽 통증 → 족저근막','in'],
 ['calcpalp','ankle','발뒤꿈치 안쪽 압통','발뒤꿈치 안쪽 아래 촉진','압통 → 족저근막',''],
-['tinelTar','ankle','티넬 징후(발목 안쪽)','안쪽 복사뼈 뒤 아래를 두드림','발바닥 저림 → 족근관증후군','']
+['tinelTar','ankle','티넬 징후(발목 안쪽)','안쪽 복사뼈 뒤 아래를 두드림','발바닥 저림 → 족근관증후군',''],
+['mulder','toe','멀더 징후','발 앞쪽을 옆에서 쥐면서 다른 손으로 셋째·넷째 발가락 사이를 위아래로 누름','딸깍 소리와 함께 통증·저림 재현 → 지간 신경종',''],
+['mtp1','toe','엄지발가락 젖히기 각도','엄지발가락을 위로 젖혀 각도와 끝 통증을 좌우 비교','덜 젖혀지고 끝에서 아픔 → 엄지발가락 관절 강직(무지강직증)',''],
+['mtpdrawer','toe','발가락 뿌리 당김 검사','중족골을 고정하고 발가락 첫마디를 위로 밀어 올림','통증과 함께 위로 더 밀림 → 발바닥판 손상(주로 둘째 발가락)',''],
+['mtpsq','toe','발가락 뿌리 관절 옆 압박 검사','발가락 뿌리 관절들을 옆에서 한꺼번에 쥠','통증 → 발가락 뿌리 관절 염증 또는 지간 신경종','']
 ];
 const TT=Object.fromEntries(TESTS.map(t=>[t[0],t]));
 const TN=id=>TT[id]?TT[id][2]:id;
@@ -406,7 +418,7 @@ const NUMB=/저리|저림|저려|저릿|찌릿|따끔|화끈|감각|무감|먹�
 const KW=[
  [/가만히|쉬어도|쉴\s?때도|안정\s?시|움직이지\s?않아도|자세와\s?상관\s?없|자세를\s?바꿔도|하루\s?종일\s?(계속|똑같)|계속\s?(저려|저리|아파|아프)/,'x:rest'],
  [/화끈|타는\s?듯|전기|감전|개미|벌레가\s?기/,'x:burn'],
- [/새끼(?!\s?발)|소지|넷째|약지/,'n:f45',NUMB],
+ [/새끼(?!\s?발)|소지|넷째(?!\s?발)|약지/,'n:f45',NUMB],
  [/엄지(?!\s?발)|검지|집게\s?손가락/,'n:f12',NUMB],
  [/가운데\s?손가락|가운뎃손가락|중지/,'n:f3',NUMB],
  [/팔\s?안쪽|아래팔\s?안쪽|전완\s?안쪽/,'n:mfa',NUMB],
@@ -432,6 +444,21 @@ const KW=[
  [/물건을?\s?(쥐|잡|들)[^.]*팔꿈치|팔꿈치\s?바깥/,'s:grip'],
  [/팔꿈치\s?안쪽/,'s:medelb'],
  [/엄지[^.]*손목|손목[^.]*엄지/,'s:thumbuse'],
+ [/걸리|걸려|걸렸|걸림|튕기|튕겨|튕김|딸깍|덜컥/,'s:trigger',null,['finger']],
+ [/엄지[^.]*(뿌리|밑|아래)|병\s?뚜껑|열쇠/,'s:thumbbase',null,['finger','wrist']],
+ [/마디[^.]*(굵|튀어|혹|울퉁)|결절/,'s:nodes',null,['finger']],
+ [/(여러|양손|양쪽)[^.]*(마디|손가락)[^.]*(붓|부어|부었)/,'s:symsyn'],
+ [/끝\s?마디[^.]*(안\s?펴|펴지지|처져|처지)/,'s:mallet'],
+ [/엄지[^.]*(옆|뒤)으?로\s?(꺾|젖혀)/,'s:thumbuc'],
+ [/(손가락|엄지)[^.]*(삐|접질|꺾|부딪|공에\s?맞|다쳤)/,'s:jam'],
+ [/손바닥[^.]*(혹|끈|결절|단단)/,'s:dupuy'],
+ [/무지외반|엄지\s?발가락[^.]*(휘|튀어|돌출)/,'s:bunion'],
+ [/엄지\s?발가락[^.]*(뻣뻣|굳|안\s?젖혀|젖히면)/,'s:hrigid'],
+ [/통풍|발가락[^.]*(빨갛|벌겋|뜨거|열감)/,'s:gout'],
+ [/발가락\s?사이[^.]*(저|화끈|찌릿|따끔|아프|아파)|신경종/,'s:morton'],
+ [/앞\s?발바닥|발가락\s?뿌리\s?(아래|밑)|돌(을|이)?\s?밟/,'s:forefoot'],
+ [/발가락[^.]*(굽어|구부러|휘어\s?있)|망치\s?발가락|갈퀴/,'s:hammer'],
+ [/발가락[^.]*(차였|채였|부딪|꺾|찧|다쳤)/,'s:toeinj'],
  [/기침|재채기/,'s:cough'],
  [/오래\s?앉|앉아\s?있으면|앉으면\s?(아프|아파|심해|저)/,'s:sitting'],
  [/(앉|숙이)(으면|면)\s?(편|나아|괜찮)/,'s:flexrelief'],
@@ -476,7 +503,7 @@ const KW=[
 ];
 const NEG=/안\s?(아프|아파|저리|저려|쑤시|붓)|(아프|저리|쑤시|붓)지\s?(않|안)|(통증|저림|증상|문제)\s?(은|는|이|가)?\s?없|아니(다|에요|요)/;
 /* 문장에 부위 이름이 있으면 고른 부위보다 그 부위를 먼저 봅니다 */
-const PARTW=[[/어깨/,'shoulder'],[/무릎/,'knee'],[/발목|발등|발바닥|발가락|뒤꿈치/,'ankle'],[/고관절|사타구니|서혜/,'hip'],[/엉덩이|골반/,'pelvis'],[/허리/,'lbp'],[/팔꿈치/,'elbow'],[/손목|손가락/,'wrist'],[/(^|[^손발])목/,'neck'],[/등(?!산)/,'thor'],[/턱/,'jaw']];
+const PARTW=[[/어깨/,'shoulder'],[/무릎/,'knee'],[/발가락|발톱|엄지\s?발/,'toe'],[/발목|발등|발바닥|뒤꿈치/,'ankle'],[/고관절|사타구니|서혜/,'hip'],[/엉덩이|골반/,'pelvis'],[/허리/,'lbp'],[/팔꿈치/,'elbow'],[/손가락|손마디|엄지(?!\s?발)|검지|중지|약지|소지/,'finger'],[/손목/,'wrist'],[/(^|[^손발])목/,'neck'],[/등(?!산)/,'thor'],[/턱/,'jaw']];
 function interp(t,reg){
  if(NEG.test(t))return {k:[],neg:true};
  const k=[],named=PARTW.filter(([re])=>re.test(t)).map(x=>x[1]),use=named.length?named:reg;
@@ -500,6 +527,10 @@ const RULES=[
  {id:'dvt',lv:'red',t:'심부정맥혈전증 의심',k:['rf:calf','hx:recentop'],on:h=>h('rf:calf'),x:'한쪽 종아리가 붓고 열감·압통이 있으면 심부정맥혈전증을 의심합니다. 마사지와 도수를 하지 말고 바로 의뢰하세요. 최근 수술을 했거나 오래 누워 있었다면 위험이 더 큽니다.'},
  {id:'achr',lv:'red',t:'아킬레스건 파열 의심 · 즉시 의뢰',k:['s:achilles','s:pop','r:ankle'],on:h=>h('s:pop')&&(h('s:achilles')||h('r:ankle')),x:'뒤꿈치 위에서 뚝 소리가 나고 까치발이 안 되면 파열을 의심합니다. 톰슨 검사에서 발이 움직이지 않으면 바로 의뢰하세요.',tests:['thompson']},
  {id:'myelo',lv:(h,c)=>(c&&c.c>=3)||h('hyper')||(h('s:clumsy')&&h('s:gait'))?'red':'amb',t:'경추 척수병증 확인 필요',k:['s:clumsy','s:gait','n:bhand','hyper','t+:hoffmann','t+:invsup','t+:babinski','s:worse'],on:h=>h('s:clumsy')||h('s:gait')||(h('n:bhand')&&neckish(h))||h('hyper')||h('t+:hoffmann')||h('t+:invsup')||h('t+:babinski'),x:'양손 저림, 손이 둔해짐, 걸음 불안정은 신경근이 아니라 척수 압박 신호일 수 있습니다. 목 도수 전에 아래 검사와 반사를 확인하고, 의심되면 의사에게 의뢰하세요.',tests:['hoffmann','invsup','babinski'],cl:COOK},
+ {id:'ra',lv:'amb',t:'염증성 관절염(류마티스 등) 확인 필요',k:['s:symsyn','hx:ra','t+:mcpsq','t+:mtpsq'],on:h=>h('s:symsyn')||h('t+:mcpsq'),x:'양손 여러 손가락 마디(특히 손가락 뿌리·가운데 마디)와 손목이 말랑하게 붓고 아침 뻣뻣함이 1시간 넘게 가면 류마티스 관절염 같은 염증성 관절염을 의심합니다. 이미 진단받지 않았다면 류마티스내과 진료를 권하고, 염증이 심한 관절에는 강한 도수를 피하세요.',tests:['mcpsq']},
+ {id:'digi',lv:'amb',t:'손가락 외상 · 힘줄·인대·골절 확인',k:['s:jam','s:mallet','s:thumbuc','r:finger','t+:malletT','t+:ucl'],on:h=>h('s:jam')||h('s:mallet')||h('s:thumbuc'),x:['끝마디가 스스로 펴지지 않으면 망치 손가락(신전건 손상)입니다. 부목 고정이 필요하니 빨리 진료를 권하세요.','엄지가 옆으로 꺾여 다친 뒤 집는 힘이 약하고 엄지 뿌리 안쪽이 아프면 엄지 척측 측부인대 손상을 확인합니다.','많이 붓거나 모양이 변했거나 마디가 돌아가 있으면 엑스레이를 먼저 확인하세요.'],tests:['malletT','ucl']},
+ {id:'gout',lv:h=>h('rf:fever')?'red':'amb',t:'급성 관절 염증(통풍·감염) 확인 필요',k:['s:gout','rf:fever','r:toe'],on:h=>h('s:gout'),x:'엄지발가락 뿌리가 밤사이 갑자기 빨갛게 붓고 뜨거우며 이불만 닿아도 아프면 통풍 발작을 의심합니다. 열이 같이 나면 감염성 관절염일 수 있어 바로 진료가 필요합니다. 이 관절에는 도수치료를 하지 마세요.'},
+ {id:'toefx',lv:'amb',t:'발가락 외상 · 골절 확인',k:['s:toeinj','r:toe'],on:h=>h('s:toeinj'),x:'발가락을 차이거나 꺾여 다친 뒤 많이 붓고 멍들거나 디디기 힘들면 골절을 먼저 확인하세요. 엄지발가락이 위로 꺾여 다쳤다면(잔디 위 운동 등) 엄지발가락 뿌리 인대 손상일 수 있습니다.'},
  {id:'fx2',lv:'amb',t:'외상 후 통증 · 영상검사 결과 확인',k:['rf:trauma'],on:h=>h('rf:trauma')&&!(h('hx:osteo')||h('rf:steroid')||h('age65')),x:'큰 외상이나 낙상 뒤라면 골절·인대 파열이 배제됐는지 영상검사 결과를 먼저 확인하세요.'},
  {id:'ottawa',lv:'amb',t:'오타와 규칙 · 엑스레이 확인 대상일 수 있음',k:['s:cantwalk','s:inversion'],on:h=>h('s:cantwalk'),x:'다친 직후와 치료실에서 체중을 싣고 4걸음을 못 걸으면 엑스레이 대상입니다. 복사뼈 뒤쪽 끝, 5번 중족골 바닥, 주상골 압통도 확인하세요.',tests:['ottawaA']},
  {id:'uci',lv:'amb',t:'위쪽 목뼈 불안정성 주의',k:['hx:ra','r:neck'],on:h=>h('hx:ra')&&h('r:neck'),x:'류마티스 관절염은 경추 1~2번 인대를 약하게 만들 수 있습니다. 목 도수 전에 의사 확인을 받고, 위쪽 목뼈 가동술은 피하세요.'},
@@ -529,6 +560,10 @@ const RULES=[
  {id:'instab',t:'어깨 불안정성 감별',k:['r:shoulder','s:unstable'],on:h=>h('r:shoulder')&&h('s:unstable'),x:'빠질 것 같은 불안감이 주 증상이면 불안정성 검사를 하세요. 통증만 있고 불안감이 없으면 양성으로 보지 않습니다.',tests:['apprehension','relocation','sulcus']},
  {id:'latelb',t:'외측 팔꿈치 건병증(테니스 엘보)',k:['s:grip','r:elbow','rs:sp'],on:h=>h('s:grip'),x:'손목 신전이나 가운뎃손가락 신전에 저항을 줄 때 외측상과 통증이 재현되면 가능성이 높습니다. 쉴 때도 아프거나 저림이 있으면 요골신경 포착이나 경추 6번을 감별하세요.',tests:['cozen','mill','maudsley']},
  {id:'medelb',t:'내측 팔꿈치 건병증(골프 엘보)',k:['s:medelb','r:elbow','n:f45','rs:sp'],on:h=>h('s:medelb'),x:'손목 굴곡·안쪽 돌림에 저항을 줄 때 내측상과 통증이 재현됩니다. 새끼손가락 저림이 같이 있으면 바로 옆을 지나는 척골신경도 확인하세요.',tests:['golfer','elbowflex','tinelElb']},
+ {id:'trig',t:'방아쇠 손가락(굴곡건 건초염) 의심',k:['s:trigger','r:finger','hx:dm','t+:trigpalp'],on:h=>h('s:trigger')||h('t+:trigpalp'),x:'손가락을 굽혔다 펼 때 걸리거나 튕기고, 손바닥 쪽 손가락 뿌리에 압통이나 작은 결절이 만져지면 방아쇠 손가락입니다. 아침에 심하고 당뇨가 있으면 더 흔합니다. 손가락이 굽은 채 펴지지 않으면 진료를 권하세요.',tests:['trigpalp']},
+ {id:'cmc',t:'엄지 기저관절 골관절염 의심',k:['s:thumbbase','r:finger','age50','t+:grind'],on:h=>h('s:thumbbase')||h('t+:grind'),x:'집거나 비틀 때 엄지 뿌리(손목 쪽)가 아프고, 엄지 중수골을 눌러 돌릴 때 통증이나 마찰음이 나면 엄지 기저관절 골관절염을 생각합니다. 손목 엄지쪽 힘줄 통증(드꿰르뱅 건초염)과 구분하세요.',tests:['grind','finkelstein']},
+ {id:'handoa',t:'손가락 골관절염',k:['s:nodes','r:finger','age50'],on:h=>h('s:nodes'),x:'끝마디나 가운데 마디가 단단하게 굵어지고 아침 뻣뻣함이 짧으면(30분 안) 골관절염 쪽입니다. 마디가 말랑하게 붓고 뻣뻣함이 1시간 넘게 가면 염증성 관절염을 먼저 확인하세요.'},
+ {id:'dupuy',lv:'info',t:'손바닥 근막 구축(뒤퓌트랑 구축) 고려',k:['s:dupuy','r:finger'],on:h=>h('s:dupuy'),x:'손바닥에 단단한 결절이나 끈이 만져지고 넷째·새끼손가락이 점점 덜 펴지면 손바닥 근막이 두꺼워지는 질환을 생각합니다. 손바닥을 탁자에 평평하게 대지 못하면 수부외과 진료를 권하세요.'},
  {id:'dq',t:'드꿰르뱅 건초염 의심',k:['s:thumbuse','r:wrist'],on:h=>h('s:thumbuse'),x:'엄지를 쓰거나 손목을 새끼손가락 쪽으로 꺾을 때 손목 엄지쪽 뼈 돌기 통증이 전형적입니다. 육아나 스마트폰 사용과 관련이 많습니다.',tests:['finkelstein']},
  {id:'lrad',t:'요추 신경근병증(디스크) 의심',k:['r:lbp','n:belowknee','n:dorsum','n:latfoot','s:cough','nx:L4','nx:L5','nx:S1','t+:slr','t+:cslr','t+:slump'],on:h=>h('n:belowknee')||h('n:dorsum')||h('n:latfoot')||(h('r:lbp')&&h('s:cough')),x:['무릎 아래까지 내려가는 다리 통증이 허리보다 심하면 신경근 쪽입니다.','요추 4번: 종아리 안쪽 감각, 발목 들기, 슬개건 반사','요추 5번: 발등·엄지발가락 감각, 엄지발가락 들기','천추 1번: 발 바깥쪽·발바닥 감각, 까치발, 아킬레스건 반사','근력 약화가 빠르게 진행되면 의뢰하세요.'],tests:['slr','cslr','slump']},
  {id:'upl',t:'요추 2~4번 신경근 / 대퇴신경 확인',k:['n:antthigh','nx:L2','nx:L3','nx:L4','r:hip'],on:h=>h('n:antthigh'),x:'허벅지 앞·안쪽 저림은 위쪽 요추 신경근이나 대퇴신경 쪽입니다. 고관절 문제에서 오는 연관통과도 구별하세요.',tests:['pkb','fadir']},
@@ -543,6 +578,11 @@ const RULES=[
  {id:'ank',t:'외측 발목 염좌',k:['s:inversion','r:ankle'],on:h=>h('s:inversion'),x:'전거비인대가 가장 먼저 다칩니다. 정강이 아래쪽 통증이 크면 고위 발목 염좌도 확인하세요.',tests:['ottawaA','adAnk','talartilt','squeeze','kleiger']},
  {id:'plant',t:'족저근막 통증 의심',k:['s:firststep','r:ankle'],on:h=>h('s:firststep'),x:'아침 첫발이나 오래 앉았다 일어설 때 발뒤꿈치 안쪽 통증이 전형적입니다. 발바닥 저림이나 화끈거림이 있으면 족근관증후군을 감별하세요.',tests:['windlass','calcpalp','tinelTar']},
  {id:'ach',t:'아킬레스건병증',k:['s:achilles'],on:h=>h('s:achilles')&&!h('s:pop'),x:'아침에 뻣뻣하고 운동 시작 때 아프다가 풀리는 패턴이 흔합니다. 뒤꿈치 위 2~6cm 압통과 부기를 확인하세요.',tests:['arcsign','thompson']},
+ {id:'hv',t:'무지외반증',k:['s:bunion','r:toe'],on:h=>h('s:bunion'),x:'엄지발가락이 바깥으로 휘고 안쪽 뼈가 튀어나와 신발에 닿아 아프면 무지외반증입니다. 휜 정도는 서서 찍은 엑스레이로 확인하고, 볼이 넓은 신발과 발 속근육 운동을 안내하세요.',tests:['mtp1']},
+ {id:'hr',t:'엄지발가락 관절 강직(무지강직증) 의심',k:['s:hrigid','r:toe','t+:mtp1'],on:h=>h('s:hrigid')||h('t+:mtp1'),x:'엄지발가락 뿌리가 뻣뻣하고, 위로 젖힐 때나 걸으면서 뒤꿈치를 들 때 아프며, 관절 위가 튀어나오면 엄지발가락 관절의 골관절염을 생각합니다. 젖히는 각도를 좌우 비교하세요.',tests:['mtp1']},
+ {id:'morton',t:'지간 신경종(모턴 신경종) 의심',k:['s:morton','r:toe','t+:mulder'],on:h=>h('s:morton')||h('t+:mulder'),x:'셋째·넷째 발가락 사이가 저리거나 화끈거리고, 앞이 좁은 신발에서 심해지며, 신발을 벗고 주무르면 나아지면 지간 신경종을 생각합니다. 발 앞쪽을 옆에서 쥐면서 발가락 사이를 누르면 딸깍 소리와 통증이 납니다.',tests:['mulder','mtpsq']},
+ {id:'meta',t:'앞발바닥 통증(중족골통) 감별',k:['s:forefoot','r:toe','t+:mtpdrawer'],on:h=>h('s:forefoot')||h('t+:mtpdrawer'),x:['발가락 뿌리 아래가 아프고 돌을 밟은 느낌이 들면 중족골통을 생각합니다.','둘째 발가락 뿌리 아래 압통이 있고 발가락이 위로 들리면 발바닥판 손상을 확인하세요.','한 곳만 콕 집어 아프고 최근에 걷기·달리기를 갑자기 늘렸다면 피로골절을 감별하세요.'],tests:['mtpdrawer','mulder']},
+ {id:'hammer',lv:'info',t:'망치·갈퀴 발가락',k:['s:hammer','r:toe'],on:h=>h('s:hammer'),x:'발가락 가운데 마디가 굽어 신발에 닿으면 망치 발가락입니다. 여러 발가락이 한꺼번에 굽고 발등이 높으면(요족) 신경 질환이 없는지 확인하세요.'},
  {id:'rssp',t:'저항 검사: 강하고 통증 · 근육·힘줄 문제 쪽',k:['rs:sp'],on:h=>h('rs:sp'),x:p=>`해당 동작: ${romWith(p,'rs','강하고 통증')}. 힘은 나는데 아프면 그 동작을 만드는 근육·힘줄(수축성 조직)의 가벼운 손상이나 건병증 쪽입니다.`},
  {id:'nslbp',lv:'info',t:'비특이적 허리 통증 · 방향 선호 확인',k:['r:lbp','s:sitting','s:flexrelief'],on:h=>h('r:lbp')&&!(h('n:belowknee')||h('n:dorsum')||h('n:latfoot')||h('s:cough')||h('s:claud')),x:'앉기·숙이기에 악화되면 굴곡에 민감한 형, 서기·젖히기에 악화되면 신전에 민감한 형입니다. 반복 동작 검사에서 증상이 허리 쪽으로 모이면(중심화) 그 방향 운동이 잘 맞습니다. 허리 통증 선별 설문(스타트 백)으로 심리사회 위험도도 확인하세요.',tests:['repeated','pit']},
  {id:'fall',lv:'info',t:'균형·하지 근력 저하 · 낙상 위험 확인',k:['stsSlow','slsShort','age65'],on:h=>h('stsSlow')||h('slsShort'),x:'5회 앉았다 일어서기가 15초 이상 걸리거나 한발서기를 5초도 못 버티면 낙상 위험이 높습니다. 균형 운동과 하지 근력 운동을 계획에 넣으세요.'},
@@ -583,7 +623,7 @@ const KEY='ptdash.v1';
 const blank=()=>({id:uid(),ex0:false,
  b:{name:'새 환자',sex:'',age:'',job:'',sit:'',hand:'',hobby:'',dx:'',ref:'',first:today(),th:''},
  iv:{cc:'',reg:[],side:'',onset:'',mech:'',course:'',prev:'',nrs:{now:'',worst:'',best:'',rest:'',move:''},irr:'',qual:[],p24:[],agg:[],aggT:'',ease:[],easeT:'',num:[],sym:[],symC:[],rf:[],hx:[],op:'',fx:'',etc:'',meds:'',fam:'',img:'',prior:'',sleepH:'',sleepPos:'',stress:'',exFreq:'',goals:[{a:'',s:'',c:''},{a:'',s:'',c:''},{a:'',s:'',c:''}],expect:'',note:''},
- ex:{vit:{ht:'',wt:'',sbp:'',dbp:'',hr:''},obs:[],obsT:'',palp:'',fn:{slsL:'',slsR:'',sts5:''},func:'',rom:[],nr:{},t:{},spadi:Array(13).fill(''),out:[]},
+ ex:{vit:{ht:'',wt:'',sbp:'',dbp:'',hr:''},obs:[],obsT:'',palp:'',fn:{slsL:'',slsR:'',sts5:'',gripL:'',gripR:''},func:'',rom:[],nr:{},t:{},spadi:Array(13).fill(''),out:[]},
  s:{S:'',O:'',A:'',P:'',imp:[],prob:'',freq:'2',weeks:'4',inter:[],stg:'',ltg:'',hep:''},
  ss:[]});
 const norm=p=>{const d=blank();for(const k of ['b','iv','ex','s'])p[k]={...d[k],...(p[k]||{})};p.iv.nrs={...d.iv.nrs,...p.iv.nrs};p.ex.vit={...d.ex.vit,...p.ex.vit};p.ex.fn={...d.ex.fn,...p.ex.fn};p.ss=p.ss||[];p.id=p.id||uid();return p};
@@ -760,7 +800,7 @@ const one=(k,os)=>{const v=val(k);return `<div class="chips">${os.map(([o,l])=>`
 /* ---------- 골격 그림 (직접 그림) ---------- */
 const LBS=[['Cervical vertebrae','l',128,252,134],['Scapula','l',172,214,186],['Humerus','l',212,200,214],['Elbow','l',262,186,276],['Radius','l',300,177,328],['Ulna','l',328,189,334],['Wrist','l',360,176,378],['Carpals','l',388,170,388],['Metacarpals','l',416,170,410],['Phalanges','l',444,166,440],['Femur','l',470,221,462],['Patella','l',520,221,522],['Tibia','l',590,232,598],['Fibula','l',618,217,610],['Calcaneus','l',684,236,682],
  ['Cranium','r',40,282,34],['Maxilla','r',70,270,86],['Mandible','r',98,276,108],['Clavicle','r',148,300,154],['Sternum','r',180,265,200],['Ribs','r',210,316,214],['Costal cartilage','r',240,282,262],['Vertebral column','r',270,262,274],['Lumbar vertebrae','r',300,270,306],['Ilium','r',334,310,346],['Sacrum','r',364,266,362],['Pubis','r',394,272,404],['Ischium','r',422,286,424],['Knee','r',524,306,522],['Tarsals','r',680,294,686],['Metatarsals','r',704,294,704],['Phalanges','r',728,302,724]];
-const HS=[['head',260,50,26],['jaw',260,106,10],['neck',260,136,11],['shoulder',206,162,15],['shoulder',314,162,15],['thor',260,205,22],['elbow',190,276,13],['elbow',330,276,13],['lbp',260,310,16],['wrist',178,388,14],['wrist',342,388,14],['pelvis',260,360,15],['hip',226,396,13],['hip',294,396,13],['knee',227,522,15],['knee',293,522,15],['ankle',229,672,14],['ankle',291,672,14]];
+const HS=[['head',260,50,26],['jaw',260,106,10],['neck',260,136,11],['shoulder',206,162,15],['shoulder',314,162,15],['thor',260,205,22],['elbow',190,276,13],['elbow',330,276,13],['lbp',260,310,16],['wrist',178,388,14],['wrist',342,388,14],['pelvis',260,360,15],['hip',226,396,13],['hip',294,396,13],['knee',227,522,15],['knee',293,522,15],['ankle',229,672,14],['ankle',291,672,14],['finger',174,440,15],['finger',346,440,15],['toe',226,723,12],['toe',294,723,12]];
 function skel(p){
  const on=p.iv.reg,L=(d,w)=>`<path class="bo" d="${d}" stroke-width="${w+2.6}"/><path class="bf" d="${d}" stroke-width="${w}"/>`;
  const E=(x,y,rx,ry,c='bn')=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`,C=(x,y,r,c='bn')=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
@@ -848,7 +888,7 @@ function romH(p){
  <p class="mut">참고 정상치는 미국정형외과학회 기준입니다. 능동(환자 스스로), 수동(치료사가 움직임), 저항 검사(같은 방향으로 힘을 줄 때 힘과 통증)를 함께 보면 관절 쪽 문제인지 근육·힘줄 쪽 문제인지 나뉩니다. 재평가 값은 재평가 탭에서 넣습니다.</p>`:'<p class="empty">위 버튼으로 부위별 동작을 넣으세요. 문진에서 고른 부위가 진하게 표시됩니다.</p>'}`;
 }
 function nrH(p){
- const up=['neck','head','jaw','shoulder','elbow','wrist','thor'],lo=['lbp','pelvis','hip','knee','ankle'],r=p.iv.reg,su=r.some(x=>up.includes(x)),sl=r.some(x=>lo.includes(x));
+ const up=['neck','head','jaw','shoulder','elbow','wrist','finger','thor'],lo=['lbp','pelvis','hip','knee','ankle','toe'],r=p.iv.reg,su=r.some(x=>up.includes(x)),sl=r.some(x=>lo.includes(x));
  const lv=NRV.filter(n=>(!su&&!sl)||(n[5]==='u'?su:sl));
  const sc=(k,os,nm)=>{const v=val(k);return `<td><select data-k="${k}" id="${idOf(k)}" class="${abn(v)?'abn':''}" aria-label="${nm}">${os.map(o=>`<option value="${o}"${o===v?' selected':''}>${o||'–'}</option>`).join('')}</select></td>`};
  return `<div class="scroll"><table class="nr"><thead><tr><th>레벨</th><th>근력 좌</th><th>근력 우</th><th>반사 좌</th><th>반사 우</th><th>감각 좌</th><th>감각 우</th></tr></thead><tbody>${lv.map(([L,nm,m,rf,s])=>`<tr><th scope="row">${nm}<small>근력: ${m}<br>반사: ${rf}<br>감각: ${s}</small></th>${sc(`ex.nr.${L}.mL`,STR,nm+' 근력 좌')}${sc(`ex.nr.${L}.mR`,STR,nm+' 근력 우')}${rf==='—'?'<td class="na">—</td><td class="na">—</td>':sc(`ex.nr.${L}.rL`,REF,nm+' 반사 좌')+sc(`ex.nr.${L}.rR`,REF,nm+' 반사 우')}${sc(`ex.nr.${L}.sL`,SEN,nm+' 감각 좌')}${sc(`ex.nr.${L}.sR`,SEN,nm+' 감각 우')}</tr>`).join('')}</tbody></table></div>
@@ -874,7 +914,7 @@ function rEx(p){return `
 <section class="sec"><h2>관찰·자세</h2>${chips('ex.obs',OBS)}${ta('ex.obsT','관찰 메모',{r:2})}</section>
 <section class="sec"><h2>관절가동범위·저항 검사</h2>${romH(p)}</section>
 <section class="sec"><h2>신경학적 검사</h2>${nrH(p)}</section>
-<section class="sec"><h2>촉진·기능 검사</h2><div class="g">${nIn('ex.fn.slsL','한발서기 좌(초)')}${nIn('ex.fn.slsR','한발서기 우(초)')}${nIn('ex.fn.sts5','5회 앉았다 일어서기(초)')}</div>
+<section class="sec"><h2>촉진·기능 검사</h2><div class="g">${nIn('ex.fn.slsL','한발서기 좌(초)')}${nIn('ex.fn.slsR','한발서기 우(초)')}${nIn('ex.fn.sts5','5회 앉았다 일어서기(초)')}${nIn('ex.fn.gripL','악력 좌(kg)')}${nIn('ex.fn.gripR','악력 우(kg)')}</div>
 <div class="g" style="margin-top:10px">${ta('ex.palp','촉진',{r:3})}${ta('ex.func','기능 동작 (쪼그려 앉기, 보행 등)',{r:3})}</div></section>
 <section class="sec"><h2>설문 점수</h2>${spadiH(p)}${outH(p)}</section>`}
 
